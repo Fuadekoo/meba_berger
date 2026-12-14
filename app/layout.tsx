@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Inter, Noto_Sans_Ethiopic } from "next/font/google";
+import { PREFERENCES_SCRIPT, THEME_COLORS } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,29 +16,36 @@ const anton = Anton({
 
 const ethiopic = Noto_Sans_Ethiopic({
   variable: "--font-ethiopic",
-  weight: ["700", "900"],
   subsets: ["ethiopic"],
 });
 
 export const metadata: Metadata = {
-  title: "Meba Burger · Menu | መባ በርገር",
+  title: "Meba Burger Menu | መባ በርገር · ሜኑ",
   description:
-    "Meba Juice & Burger — burgers, pizza, sandwiches, traditional food and fresh juices.",
+    "መባ ጁስ እና በርገር — በርገር፣ ፒዛ፣ የባህል ምግብ እና ትኩስ ጭማቂ። Meba Juice & Burger — burgers, pizza, traditional food and fresh juices.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0b",
+  themeColor: THEME_COLORS.dark,
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // English + dark are the defaults; the inline script swaps in a saved choice
+    // before paint, and browser extensions may add attributes, hence suppressHydrationWarning.
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${anton.variable} ${ethiopic.variable} dark h-full scroll-smooth antialiased`}
+      style={{ colorScheme: "dark" }}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
+      </head>
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>{children}</body>
     </html>
   );
 }

@@ -13,6 +13,7 @@
   --font-amharic: var(--font-ethiopic), sans-serif;
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-brand-ink: var(--brand-ink);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -52,44 +53,47 @@
 }
 
 :root {
-  --brand: oklch(0.82 0.17 88);
-  --brand-foreground: oklch(0.16 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* Light theme: warm paper + Meba yellow */
+  --brand: oklch(0.84 0.17 88);
+  --brand-foreground: oklch(0.18 0.02 70);
+  --brand-ink: oklch(0.52 0.13 70);
+  --background: oklch(0.985 0.006 90);
+  --foreground: oklch(0.2 0.01 70);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.2 0.01 70);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.2 0.01 70);
+  --primary: oklch(0.84 0.17 88);
+  --primary-foreground: oklch(0.18 0.02 70);
+  --secondary: oklch(0.955 0.01 90);
+  --secondary-foreground: oklch(0.2 0.01 70);
+  --muted: oklch(0.955 0.01 90);
+  --muted-foreground: oklch(0.48 0.015 70);
+  --accent: oklch(0.94 0.02 90);
+  --accent-foreground: oklch(0.2 0.01 70);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: oklch(0.2 0.01 70 / 11%);
+  --input: oklch(0.2 0.01 70 / 14%);
+  --ring: oklch(0.72 0.15 80 / 70%);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.985 0.006 90);
+  --sidebar-foreground: oklch(0.2 0.01 70);
+  --sidebar-primary: oklch(0.84 0.17 88);
+  --sidebar-primary-foreground: oklch(0.18 0.02 70);
+  --sidebar-accent: oklch(0.94 0.02 90);
+  --sidebar-accent-foreground: oklch(0.2 0.01 70);
+  --sidebar-border: oklch(0.2 0.01 70 / 11%);
+  --sidebar-ring: oklch(0.72 0.15 80 / 70%);
 }
 
 .dark {
   --brand: oklch(0.86 0.17 91);
+  --brand-ink: oklch(0.86 0.17 91);
   --brand-foreground: oklch(0.16 0 0);
   --background: oklch(0.13 0 0);
   --foreground: oklch(0.97 0 0);
@@ -135,22 +139,47 @@
     @apply font-sans;
   }
 }
-/* Chalkboard texture + small utilities for the menu */
+/* Page background: soft brand glow + subtle grain (chalkboard in dark mode) */
 .chalkboard {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
   background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 20% 0%, oklch(0.86 0.17 91 / 10%), transparent 45%),
+    radial-gradient(circle at 100% 40%, oklch(0.86 0.17 91 / 6%), transparent 40%),
+    var(--grain);
+}
+.dark .chalkboard {
   background-image:
     radial-gradient(circle at 20% 0%, oklch(0.86 0.17 91 / 7%), transparent 45%),
     radial-gradient(circle at 100% 40%, oklch(1 0 0 / 4%), transparent 40%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+    var(--grain);
 }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 .dotted-leader {
-  background-image: radial-gradient(circle, oklch(1 0 0 / 22%) 1px, transparent 1.2px);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--foreground) 28%, transparent) 1px,
+    transparent 1.2px
+  );
   background-size: 6px 6px;
   background-position: 0 bottom;
   background-repeat: repeat-x;
   height: 6px;
+}
+
+/* Amharic: Anton has no Ethiopic glyphs, so headings fall back to Noto Sans
+   Ethiopic; give that fallback a heavy weight without faux-bolding Anton. */
+:lang(am) .font-heading {
+  font-weight: 800;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+
+/* Smooth cross-fade when switching theme or language */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
 }
