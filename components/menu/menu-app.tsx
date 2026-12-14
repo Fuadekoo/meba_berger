@@ -28,7 +28,7 @@ import {
   type Strings,
 } from "@/lib/i18n"
 import { useLang, useTheme } from "@/lib/preferences"
-import { BurgerMark, Logo } from "./logo"
+import { AnimatedLogo, Logo, LogoMark } from "./logo"
 
 type Selected = { item: MenuItem; category: MenuCategory }
 type OnSelect = (item: MenuItem, category: MenuCategory) => void
@@ -161,6 +161,22 @@ export function MenuApp() {
             className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-xl supports-backdrop-filter:bg-background/70"
           >
             <div className={cn(CONTAINER, "flex items-center gap-2 pt-3")}>
+              <AnimatePresence initial={false}>
+                {stuck && (
+                  <motion.button
+                    key="bar-logo"
+                    initial={{ opacity: 0, width: 0 }}
+                    animate={{ opacity: 1, width: "auto" }}
+                    exit={{ opacity: 0, width: 0 }}
+                    transition={{ duration: 0.25 }}
+                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    aria-label={t.backToTop}
+                    className="hidden shrink-0 overflow-hidden sm:block"
+                  >
+                    <LogoMark className="mr-2 w-24 lg:w-28" sizes="112px" />
+                  </motion.button>
+                )}
+              </AnimatePresence>
               <div className="relative min-w-0 flex-1">
                 <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
@@ -251,7 +267,7 @@ export function MenuApp() {
                   </p>
                   {results.length === 0 ? (
                     <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border py-14 text-center">
-                      <BurgerMark className="h-12 w-16 opacity-60" />
+                      <LogoMark className="w-32 opacity-70" />
                       <p className="font-medium">{t.nothingFound}</p>
                       <p className="px-4 text-sm text-muted-foreground">{t.tryAnother}</p>
                     </div>
@@ -404,7 +420,7 @@ function Hero() {
       >
         <Image src={IMAGES.hero} alt="" fill preload sizes="100vw" className="object-cover" />
       </motion.div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/75 to-background" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/70 to-black/90" />
 
       <div className={cn(CONTAINER, "flex justify-end pt-[max(1rem,env(safe-area-inset-top))]")}>
         <Preferences idPrefix="hero" onDark />
@@ -412,16 +428,17 @@ function Hero() {
 
       <div className="mx-auto flex min-h-[calc(85svh-3.75rem)] max-w-3xl flex-col items-center justify-center px-6 pt-4 pb-14 text-center sm:pb-20">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          initial={{ opacity: 0, y: -20, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="w-[min(80vw,20rem)] sm:w-96 lg:w-[28rem]"
         >
-          <Logo />
+          <AnimatedLogo />
         </motion.div>
 
         <h1
           key={lang}
-          className="mt-5 flex font-heading text-7xl leading-[1.1] tracking-wide text-white sm:text-8xl lg:text-9xl"
+          className="mt-4 flex font-heading text-6xl leading-[1.1] tracking-wide text-white sm:text-7xl lg:text-8xl"
         >
           {Array.from(t.menu).map((ch, i) => (
             <motion.span
@@ -692,17 +709,23 @@ function ItemDialog({
 function Footer() {
   const { t } = useI18n()
   return (
-    <footer className="relative overflow-hidden bg-brand pb-[max(5rem,env(safe-area-inset-bottom))] text-brand-foreground">
-      <div className="mx-auto flex max-w-3xl flex-col items-center px-6 pt-12 text-center">
-        <motion.div {...fadeUp}>
-          <BurgerMark className="mx-auto h-14 w-20 text-brand-foreground" />
+    // Always dark so the logo (white outline, black lettering) reads well in both themes.
+    <footer className="relative overflow-hidden bg-[#0b0b0b] pb-[max(5rem,env(safe-area-inset-bottom))] text-white">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-brand" aria-hidden />
+      <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] max-w-[120vw] -translate-x-1/2 rounded-full bg-brand/15 blur-3xl" aria-hidden />
+      <div className="relative mx-auto flex max-w-3xl flex-col items-center px-6 pt-14 text-center">
+        <motion.div {...fadeUp} className="w-56 sm:w-72">
+          <Logo sizes="288px" className="w-full" />
         </motion.div>
-        <motion.p {...fadeUp} className="mt-3 max-w-xs font-heading text-5xl leading-[1.05] uppercase sm:max-w-none">
+        <motion.p
+          {...fadeUp}
+          className="mt-8 max-w-xs font-heading text-5xl leading-[1.05] text-brand uppercase sm:max-w-none"
+        >
           {t.thankYou}
         </motion.p>
-        <p className="mt-3 text-lg font-bold">{t.thankYouAlt}</p>
-        <Separator className="my-6 w-24 bg-brand-foreground/20" />
-        <p className="text-xs font-medium opacity-75">{t.footerNote}</p>
+        <p className="mt-3 text-lg font-bold text-white/85">{t.thankYouAlt}</p>
+        <Separator className="my-6 w-24 bg-white/15" />
+        <p className="text-xs font-medium text-white/60">{t.footerNote}</p>
       </div>
     </footer>
   )
